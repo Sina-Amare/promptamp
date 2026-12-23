@@ -169,15 +169,15 @@ describe('qualification gates', () => {
     expect(qualifies(box)).toBe(false);
 
     document.body.innerHTML = '<search><input id="s" type="text"></search>';
-    expect(
-      qualifies(withSize(document.getElementById('s')!, 640, 24)),
-    ).toBe(false);
+    expect(qualifies(withSize(document.getElementById('s')!, 640, 24))).toBe(
+      false,
+    );
 
     document.body.innerHTML =
       '<div role="search"><input id="r" type="text"></div>';
-    expect(
-      qualifies(withSize(document.getElementById('r')!, 640, 24)),
-    ).toBe(false);
+    expect(qualifies(withSize(document.getElementById('r')!, 640, 24))).toBe(
+      false,
+    );
   });
 
   it('rejects a non-editable element', () => {
