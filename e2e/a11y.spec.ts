@@ -27,6 +27,10 @@ test('the injected button and panel are clean', async ({ page }) => {
   await page.locator('.pa-button').click();
   await expect(page.locator('.pa-panel')).toBeVisible();
   await expect(page.locator('.pa-body')).not.toBeEmpty();
+  // The finished answer fades in. Scanned mid-fade, its text is still faint and
+  // axe reports a contrast problem that is gone 200 ms later.
+  await expect(page.locator('.pa-primary')).toBeEnabled();
+  await expect(page.locator('.pa-body')).toHaveCSS('opacity', '1');
 
   const results = await new AxeBuilder({ page })
     // Only PromptAmp's own host element.
