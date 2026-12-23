@@ -75,6 +75,8 @@ jobs:
         with:
           name: promptamp-${{ matrix.target }}
           path: .output/*.zip
+          # .output is a dot-folder, which upload-artifact skips unless told otherwise
+          include-hidden-files: true
           if-no-files-found: error
 
   e2e:

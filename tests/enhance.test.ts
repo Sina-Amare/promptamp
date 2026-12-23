@@ -206,7 +206,12 @@ describe('output language override', () => {
 
   it('keeps names and brands in their original script when translating', () => {
     // Validated live: «دنج» stayed «دنج» (not "Donj") on a Persian→English run.
-    const { system } = assemble(GENERAL, 'draft text here', undefined, 'English');
+    const { system } = assemble(
+      GENERAL,
+      'draft text here',
+      undefined,
+      'English',
+    );
     expect(system).toMatch(/never translated or transliterated/i);
     expect(system).toMatch(/original script/i);
   });
